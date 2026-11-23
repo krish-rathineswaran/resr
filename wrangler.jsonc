@@ -1,0 +1,9 @@
+{
+  "vars": {
+    "API_ORIGIN": "http:localhost:3000"
+  },
+  "name": "resr-preview",
+  "main": "preview-worker.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "none" }
+}

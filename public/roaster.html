@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#120B0A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://cdn.tailwindcss.com https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://accounts.google.com; connect-src 'self' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/">
+<title>Roaster workspace — resr</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-3-1.7-5-3-6-.5 2-1.5 2.5-1.5 2.5C15 6.5 12 3 10 2c1 4-1.5 6-3.2 8.1A8 8 0 0 0 5 15a7 7 0 0 0 7 7Z"/><path d="M12 22c-2 0-3-1.5-3-3s1.4-2.9 3-5c1.6 2.1 3 3.5 3 5s-1 3-3 3Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="history-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7m2-5v5l4 2"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+</defs></svg>
+<div class="atmosphere" aria-hidden="true">
+  <svg viewBox="0 0 1440 970" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="thermal" x1="0" x2="1" y1="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#aa371d"/><stop offset=".43" stop-color="#a34925"/><stop offset=".65" stop-color="#55201d"/><stop offset="1" stop-color="#c3703e"/></linearGradient>
+      <filter id="smoke" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="54"/></filter>
+      <filter id="heat" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter>
+    </defs>
+    <g fill="none">
+      <path d="M-130 241C113 75 238-55 435 27S626 214 821 121 1015-46 1246 79 1558 212 1564 28M-78 665C193 442 105 852 407 870S574 697 826 787 1078 755 1179 624 1453 566 1557 705" stroke="url(#thermal)" stroke-width="129" filter="url(#smoke)"/>
+      <path d="M-102 157C103 311 220-82 455 41S674 188 875 102 1049-26 1211 63 1401 261 1519 176M-47 746C180 568 127 817 387 875S558 715 801 796 1015 827 1162 709 1423 577 1547 747" stroke="#eb793c" stroke-opacity=".31" stroke-width="17" filter="url(#heat)"/>
+    </g>
+  </svg>
+</div>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="/" aria-label="resr home"><svg aria-hidden="true"><use href="#flame"/></svg>resr</a>
+  <nav class="top-nav" aria-label="Main navigation">
+    <button type="button" data-nav-mode="resume" aria-current="true">Resume</button><button type="button" data-nav-mode="pitch" aria-current="false">Pitch</button><button id="nav-sample" type="button">See an Example</button><button id="auth" type="button"><span>Sign In</span></button>
+  </nav>
+  <a class="peach launch" href="#submission">Start a roast</a>
+</div></header>
+<main class="workspace" aria-label="Roaster workspace">
+  <div class="account-strip"><div id="account" class="account" hidden><img id="avatar" alt="" hidden><span id="user-name"></span></div><span id="credits" class="credits" hidden></span><button id="history" class="quiet" type="button" hidden><svg aria-hidden="true"><use href="#history-icon"/></svg>My Past Roasts</button></div>
+  <div class="work">
+    <section class="panel editor" aria-labelledby="editor-title">
+      <div class="bar"><h1 id="editor-title">The hot seat</h1><p>Pick a judge and put your draft to the test.</p></div>
+      <div class="panel-body">
+        <div class="mode" role="group" aria-label="Roast mode"><button type="button" data-mode="resume" aria-pressed="true">Roast My Resume</button><button type="button" data-mode="pitch" aria-pressed="false">Roast My Pitch</button></div>
+        <fieldset><legend>Pick your judge</legend><div class="judges">
+          <button class="judge" type="button" data-judge="ruthless" aria-pressed="true"><strong>Ruthless</strong><small>Metrics or it didn’t happen.</small></button>
+          <button class="judge" type="button" data-judge="recruiter" aria-pressed="false"><strong>Exhausted Recruiter</strong><small>Six seconds. No clichés.</small></button>
+          <button class="judge" type="button" data-judge="mentor" aria-pressed="false"><strong>Hyper-Supportive Mentor</strong><small>Tough feedback, kind delivery.</small></button>
+        </div></fieldset>
+        <form id="roast-form">
+          <div class="label-row"><label id="input-label" for="submission">Your resume</label><button id="sample" type="button" class="text-btn">Load Sample Text</button></div>
+          <div class="entry text-entry"><textarea id="submission" maxlength="3000" rows="7" placeholder="Type or paste your resume here…" spellcheck="false" aria-describedby="counter"></textarea><div class="counter" id="counter">0 / 3,000</div></div>
+          <p class="text-guidance">40–3,000 characters · Use typed text or a PDF, not both.</p>
+          <div class="pdf-upload"><label for="pdf-file">Or upload a PDF</label><input id="pdf-file" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-guidance"><p class="pdf-guidance" id="pdf-guidance">PDF only · Up to 5 MB and 20 pages · Scanned PDFs aren’t supported.</p><p id="pdf-name" class="pdf-name" aria-live="polite"></p></div>
+          <button id="run" class="peach primary" type="submit"><svg aria-hidden="true"><use href="#flame"/></svg><span>Roast my resume</span></button>
+          <p id="form-note" class="form-note" aria-live="polite"></p>
+          <p class="policy-note">Typed text or text extracted from your PDF is sent to Groq. Remove sensitive details before submitting. <a href="/privacy.html">Privacy Policy</a></p>
+        </form>
+      </div>
+    </section>
+    <section class="panel results" aria-labelledby="result-title">
+      <div class="bar verdict-bar"><h2 id="result-title">The verdict</h2><span id="result-status" class="result-status" role="status"><i aria-hidden="true"></i> Awaiting input</span></div>
+      <div id="empty" class="empty"><div class="ember" aria-hidden="true"><svg><use href="#flame"/></svg></div><h3>Nothing’s burning yet.</h3><p>Type your draft or upload a PDF, pick a judge, and turn up the heat.</p><button id="example" class="quiet" type="button">See an example verdict <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      <div id="loading" class="empty loading" role="status" hidden><div class="ember" aria-hidden="true"><svg><use href="#flame"/></svg></div><h3>Your judge is warming up.</h3><p>Looking for red flags and ways to make your next draft stronger.</p></div>
+      <div id="result" class="result-content" hidden></div>
+    </section>
+  </div>
+</main>
+<footer class="policy-footer"><span>© 2026 resr — Honest feedback, with a little heat.</span><a href="/terms.html">Terms of Service</a><a href="/privacy.html">Privacy Policy</a></footer>
+<dialog id="sign-dialog" aria-labelledby="sign-title"><div class="dialog-head"><h2 id="sign-title">Sign in with Google</h2><button class="close" type="button" aria-label="Close">×</button></div><p id="sign-message">Sign in to run a roast and save it to your history. You get five roasts a day.</p><p class="policy-note">Review the <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a> before signing in.</p><div id="google-button"></div><p id="sign-error" class="form-note" role="status"></p></dialog>
+<dialog id="history-dialog" class="drawer" aria-labelledby="history-title"><div class="dialog-head"><h2 id="history-title">My Past Roasts</h2><button class="close" type="button" aria-label="Close">×</button></div><div id="history-list" aria-live="polite"></div></dialog>
+</body></html>
