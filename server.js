@@ -230,10 +230,24 @@ export function createApp({ origin = 'http://localhost:3000', dbPath = './data/r
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const port = Number(process.env.PORT || 3000);
-  const origin = process.env.APP_ORIGIN || `http://localhost:${port}`;
-  if (process.env.NODE_ENV === 'production' && (!process.env.APP_ORIGIN || !origin.startsWith('https://'))) throw new Error('Production requires an HTTPS APP_ORIGIN.');
-  const dbPath = process.env.SQLITE_PATH || (process.env.DATA_DIR ? join(process.env.DATA_DIR, 'resr.sqlite') : './data/resr.sqlite');
-  const { app } = createApp({ origin, dbPath, clientId: process.env.GOOGLE_CLIENT_ID, trustProxy: process.env.TRUST_PROXY_HOPS ? Number(process.env.TRUST_PROXY_HOPS) : false });
-  app.listen(port, () => console.log(`resr listening on port ${port}`));
+  let server;
+  process.on('uncaughtException', error => {
+    console.error('Uncaught exception; terminating server:', error);
+    process.exit(1);
+  });
+  try {
+    const port = Number(process.env.PORT || 3000);
+    const origin = process.env.APP_ORIGIN || (process.env.APP_NAME ? `https://${process.env.APP_NAME}.embarko.app` : `http://localhost:${port}`);
+    if (process.env.NODE_ENV === 'production' && !origin.startsWith('https://')) throw new Error('Production requires an HTTPS APP_ORIGIN or an Embarko APP_NAME.');
+    const dbPath = process.env.SQLITE_PATH || (process.env.DATA_DIR ? join(process.env.DATA_DIR, 'resr.sqlite') : './data/resr.sqlite');
+    const { app } = createApp({ origin, dbPath, clientId: process.env.GOOGLE_CLIENT_ID, trustProxy: process.env.TRUST_PROXY_HOPS ? Number(process.env.TRUST_PROXY_HOPS) : false });
+    server = app.listen(port, '0.0.0.0', () => console.log(`resr listening on port ${port}`));
+    server.on('error', error => {
+      console.error('Server failed to listen:', error);
+      process.exitCode = 1;
+    });
+  } catch (error) {
+    console.error('Server startup failed:', error);
+    process.exitCode = 1;
+  }
 }
