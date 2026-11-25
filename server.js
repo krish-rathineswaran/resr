@@ -233,6 +233,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const port = Number(process.env.PORT || 3000);
   const origin = process.env.APP_ORIGIN || `http://localhost:${port}`;
   if (process.env.NODE_ENV === 'production' && (!process.env.APP_ORIGIN || !origin.startsWith('https://'))) throw new Error('Production requires an HTTPS APP_ORIGIN.');
-  const { app } = createApp({ origin, dbPath: process.env.SQLITE_PATH, clientId: process.env.GOOGLE_CLIENT_ID, trustProxy: process.env.TRUST_PROXY_HOPS ? Number(process.env.TRUST_PROXY_HOPS) : false });
+  const dbPath = process.env.SQLITE_PATH || (process.env.DATA_DIR ? join(process.env.DATA_DIR, 'resr.sqlite') : './data/resr.sqlite');
+  const { app } = createApp({ origin, dbPath, clientId: process.env.GOOGLE_CLIENT_ID, trustProxy: process.env.TRUST_PROXY_HOPS ? Number(process.env.TRUST_PROXY_HOPS) : false });
   app.listen(port, () => console.log(`resr listening on port ${port}`));
 }
