@@ -1,6 +1,6 @@
 {
   "vars": {
-    "API_ORIGIN": "http:localhost:3000"
+    "API_ORIGIN": ""
   },
   "name": "resr-preview",
   "main": "preview-worker.js",

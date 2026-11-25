@@ -178,7 +178,22 @@ $('#history').addEventListener('click', async () => {
     if (!dialog.open || !session.user) return;
     list.replaceChildren();
     if (!roasts.length) list.textContent = 'No past roasts yet. Your first verdict will show up here.';
-    roasts.forEach(item => { const btn = node('button', `${item.mode === 'pitch' ? 'Pitch' : 'Resume'} · ${item.result.score}%`, 'history-item'); btn.append(node('small', `${names[item.persona]} • ${new Date(item.createdAt).toLocaleString()}`)); btn.addEventListener('click', () => { showResult(item); dialog.close(); $('.results').scrollIntoView({ block: 'nearest' }); }); list.append(btn); });
+    roasts.forEach(item => {
+      const btn = node('button', null, 'history-item');
+      const modeText = node('strong', item.mode === 'pitch' ? 'Pitch' : 'Resume', 'history-mode');
+      const created = new Date(item.createdAt);
+      const date = created.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+      const time = created.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const meta = node('small', null, 'history-meta');
+      meta.append(
+        node('span', names[item.persona], 'history-judge'),
+        node('span', `${date} · ${time}`, 'history-date')
+      );
+      const score = node('span', `${item.result.score}%`, 'history-score');
+      btn.append(modeText, meta, score);
+      btn.addEventListener('click', () => { showResult(item); dialog.close(); $('.results').scrollIntoView({ block: 'nearest' }); });
+      list.append(btn);
+    });
   } catch (err) { list.textContent = err.message; }
 });
 document.querySelectorAll('dialog .close').forEach(btn => btn.addEventListener('click', () => btn.closest('dialog').close()));
